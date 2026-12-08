@@ -1,49 +1,27 @@
-# Equinix MCP Servers Repository
+# Equinix MCP Servers
 
-Official repository containing Model Context Protocol (MCP) servers and guidance for integrating them with AI assistants and language models.
-
-## 📋 Table of Contents
-
-- [Overview](#overview)
-- [Available Servers](#available-servers)
-- [Server Tools](#server-tools)
-- [Installation & Getting Started](#-installation--getting-started)
-- [Configuration](#configuration)
-- [Troubleshooting](#-troubleshooting)
-- [Support](#-support)
-
-## Overview
-
-This repository provides standardized MCP server implementations that enable AI assistants and language models to securely interact with external APIs and services. MCP is an open protocol that allows structured access to resources and operations.
-
-> **Status:** Some servers may be in Private Beta. Contact your account representative or submit an inquiry to learn about beta access.
+Equinix hosts Model Context Protocol (MCP) servers that let AI assistants and developer tools call Equinix APIs on your behalf. This repository lists the servers and points to the documentation for each one.
 
 ## Available Servers
 
-| Server Name | Endpoint | Description |
-|-------------|----------|-------------|
-| **Fabric MCP** | `https://mcp.equinix.com/fabric` | Interact with Equinix Fabric resources |
+| Server | URL | Description | Documentation |
+| ----- | ----- | ----- | ----- |
+| Fabric MCP server | `https://mcp.equinix.com/fabric` | Search and change Equinix Fabric resources, and read Network Edge resources. | [MCP Server Overview](https://docs.equinix.com/equinix-api/mcp-servers/overview) |
 
-## Server Tools
+The Fabric MCP server is generally available. Any Equinix Customer Portal user with Fabric access can connect. There is no allowlist and no package to install.
 
-Each MCP server exposes a set of tools for interacting with its respective API. Tools are organized by server below.
+## Quick Start
 
-### Fabric MCP Server
+1. Add `https://mcp.equinix.com/fabric` to your MCP client as a remote (Streamable HTTP) server.
+2. Complete the browser login with your Equinix Customer Portal credentials and select a permission level.
+3. Ask the client to list the Equinix Fabric metros. A list of metro codes confirms the connection.
 
-**Location:** `https://mcp.equinix.com/fabric`
+Example configuration for Visual Studio Code (`.vscode/mcp.json`):
 
-Available tools:
-- Reference: [All Fabric tools](./docs/TOOLS_REFERENCE.md#fabric-mcp-tools)
-
-## 🌐 MCP Server Endpoints
-
-MCP servers are accessible via standardized HTTP endpoints that support the Model Context Protocol. These endpoints work with any compatible MCP client.
-
-**Standard Configuration:**
 ```json
 {
   "servers": {
-    "fabric": {
+    "fabric-mcp": {
       "type": "http",
       "url": "https://mcp.equinix.com/fabric"
     }
@@ -51,69 +29,30 @@ MCP servers are accessible via standardized HTTP endpoints that support the Mode
 }
 ```
 
-> **Note:** These URLs are designed for use within compliant MCP clients only. Direct browser access will return a `405 Method Not Allowed` error. Use VS Code, Claude Desktop, or the MCP Inspector instead.
+For Claude Desktop, Claude Code, Cursor, Codex, and OpenCode, see [Setup and Configuration](https://docs.equinix.com/equinix-api/mcp-servers/overview#setup-and-configuration).
 
-## 🔌 Installation & Getting Started
+The server URL is for MCP clients only. A browser request returns an error.
 
-Choose your preferred client for quick setup:
+## Documentation
 
-| Client | Installation | Guide |
-|--------|--------------|-------|
-| **VS Code** | Install "MCP Servers" extension from Marketplace | [VS Code MCP Guide](https://code.visualstudio.com/docs/copilot/chat/mcp-servers) |
-| **Claude Desktop** | Add via "Add custom connector" in settings | [Claude Desktop Guide](https://modelcontextprotocol.io/docs/develop/connect-remote-servers) |
-| **Visual Studio** | Built-in support (VS 2022 or later) | [Visual Studio Guide](https://learn.microsoft.com/en-us/visualstudio/ide/mcp-servers?view=vs-2022) |
-| **Cursor IDE** | Install via Cursor settings panel | [Cursor MCP Guide](https://docs.cursor.com/context/model-context-protocol) |
+| Topic | Link |
+| ----- | ----- |
+| Setup, authentication, permissions, and security | [MCP Server Overview](https://docs.equinix.com/equinix-api/mcp-servers/overview) |
+| Fabric tools and the permission level each one needs | [Fabric Tools](https://docs.equinix.com/equinix-api/mcp-servers/fabric-mcp-server) |
+| Network Edge tools | [Network Edge Tools](https://docs.equinix.com/equinix-api/mcp-servers/ne-mcp-tools) |
+| Fabric skills and the server installed as one plugin | [Fabric Skills Plugin](https://docs.equinix.com/equinix-api/mcp-servers/fabric-skills-plugin) |
+| Troubleshooting | [Troubleshooting](https://docs.equinix.com/equinix-api/mcp-servers/overview#troubleshooting) |
 
-### 🚀 Quick Setup
+The tool reference on docs.equinix.com is the current one. This repository does not keep a separate copy.
 
-New to Equinix MCP? Start here: **[Getting Started Guide →](./docs/getting-started.md)**
+## Things to Know
 
-This guide covers:
-This guide covers:
-- Authentication (OAuth 2.1 — DCR/CIMD)
-- Setting up your preferred MCP client
-- Testing your connection
-- Running your first commands
-- Security best practices
+- The server calls the Fabric API as the user who logged in. It cannot do anything that the user's account is not already permitted to do.
+- The server does not accept API keys or personal access tokens. Every session starts with an interactive browser login.
+- The server publishes no delete tools. Delete resources in Equinix Customer Portal or through the API.
+- Enable tool confirmation in your MCP client for any tool that creates or updates a resource. Some create operations are billed.
 
-## Configuration
+## Support
 
-### Basic Setup
-
-1. Copy the MCP server endpoint URL from the [Available Servers](#available-servers) table
-2. Add it to your client's configuration file
-4. Verify the connection in your MCP client interface
-
-
-## ⚠️ Troubleshooting
-
-| Issue | Solution |
-|-------|----------|
-| **Connection errors** | Verify your network connection and ensure the server URL is correctly entered in your MCP client configuration |
-| **Tools not appearing** | Restart your IDE/client application and verify the MCP server is properly installed and connected |
-| **HTTP 405 error** | This occurs when accessing the endpoint in a web browser. Use your MCP client (VS Code, Claude Desktop, etc.) or [MCP Inspector](https://modelcontextprotocol.io/docs/tools/inspector) instead |
-| **Authentication failures** | Ensure you completed the client browser consent flow and that the MCP client is configured with the correct server URL. If the client can't open a browser, check pop-up blockers and OS URL handlers. |
-| **Slow responses** | Check your network latency and server status. Consider retrying requests if network conditions are poor |
-
-## 🆘 Support
-
-- **Documentation:** [Complete documentation in `/docs`](./docs/)
-
-
-- **Issues:** [Report bugs or request features](https://github.com/equinix/mcp/issues)
-- **Email:** Contact support with specific server requirements fabric-intelligence-support@equinix.com
----
-
-## 📚 Documentation Index
-
-| Resource | Purpose |
-|----------|---------|
-| [Getting Started](./docs/getting-started.md) | First-time setup and configuration |
-| [Fabric MCP Server](./docs/servers/fabric-mcp.md) | Connection management workflows and examples |
-
-## Additional Resources
-
-- [MCP Official Documentation](https://modelcontextprotocol.io/)
-- [MCP Inspector Tool](https://modelcontextprotocol.io/docs/tools/inspector)
-- [Building Custom MCP Clients](https://modelcontextprotocol.io/docs/develop/client)
-
+- Email [fabric-intelligence-support@equinix.com](mailto:fabric-intelligence-support@equinix.com).
+- To report a problem with this repository, [open an issue](https://github.com/equinix/mcp/issues).
